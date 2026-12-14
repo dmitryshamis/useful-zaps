@@ -1,0 +1,44 @@
+{
+  "name": "Fathom Transcript Filing",
+  "version": "1.0.0",
+  "summary": "Saves each Fathom transcript as a Google Doc in <Clients>/<Company>/Transcripts, without creating duplicate company folders.",
+  "start_mode": "trigger",
+  "trigger": {
+    "selected_api": "FathomCLIAPI",
+    "action": "transcript",
+    "params": {
+      "trigger_on": "team_meetings"
+    },
+    "notes": "Use \"my_meetings\" instead of \"team_meetings\" to only include meetings you recorded yourself."
+  },
+  "connections": {
+    "google_drive": {
+      "app": "GoogleDriveCLIAPI",
+      "used_for": "Finding and creating folders and saving transcript docs"
+    }
+  },
+  "built_in_apps": [
+    "AICLIAPI (AI by Zapier, no connection needed)"
+  ],
+  "config_file": "src/config.ts",
+  "config": {
+    "clientsFolderId": "Google Drive folder ID that holds one folder per company",
+    "sharedDriveId": "Shared drive ID, or empty for My Drive",
+    "internalDomains": "Your own email domains",
+    "internalFolderName": "Folder for internal-only meetings, or null to skip them",
+    "transcriptsFolderName": "Subfolder name inside each company folder",
+    "timeZone": "IANA time zone for doc names"
+  },
+  "source_files": [
+    "src/workflow.ts",
+    "src/config.ts",
+    "src/lib/match.ts"
+  ],
+  "entrypoint": "src/workflow.ts",
+  "zapier_durable_version": "0.16.0",
+  "dependencies": {
+    "zod": "4.6.7",
+    "@zapier/zapier-sdk": "0.135.1"
+  },
+  "tasks_per_run": "3 to 6"
+}

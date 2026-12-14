@@ -1,0 +1,6 @@
+# Your private list of terms that must never be committed, one per line.
+# Copy this file to .anonymize-denylist (which git ignores) and add your own.
+# Examples:
+# Your Name
+# yourcompany.com
+# Client Name

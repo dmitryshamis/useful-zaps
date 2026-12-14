@@ -1,0 +1,49 @@
+{
+  "name": "Fathom Content Ideas",
+  "version": "1.0.0",
+  "summary": "Turns Fathom meeting transcripts into LinkedIn post ideas in Slack, guided by your own content system doc.",
+  "start_mode": "trigger",
+  "trigger": {
+    "selected_api": "FathomCLIAPI",
+    "action": "transcript",
+    "params": {
+      "trigger_on": "team_meetings"
+    },
+    "notes": "Use \"my_meetings\" instead of \"team_meetings\" to only include meetings you recorded yourself."
+  },
+  "connections": {
+    "slack": {
+      "app": "SlackCLIAPI",
+      "used_for": "Posting ideas to your channel"
+    },
+    "google_drive": {
+      "app": "GoogleDriveCLIAPI",
+      "used_for": "Reading your content system doc"
+    }
+  },
+  "built_in_apps": [
+    "AICLIAPI (AI by Zapier, no connection needed)"
+  ],
+  "config_file": "src/config.ts",
+  "config": {
+    "slackChannelId": "Slack channel ID for the ideas",
+    "contentSystemDocId": "Google Doc ID of your content system",
+    "hostName": "Your name, as the AI should refer to you",
+    "timeZone": "IANA time zone for the meeting date"
+  },
+  "setup_templates": [
+    "templates/content-system-template.md"
+  ],
+  "source_files": [
+    "src/workflow.ts",
+    "src/config.ts",
+    "src/lib/prompt.ts"
+  ],
+  "entrypoint": "src/workflow.ts",
+  "zapier_durable_version": "0.16.0",
+  "dependencies": {
+    "zod": "4.6.7",
+    "@zapier/zapier-sdk": "0.135.1"
+  },
+  "tasks_per_run": "about 3 plus 1 per idea"
+}
