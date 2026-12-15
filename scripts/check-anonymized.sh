@@ -6,7 +6,16 @@ cd "$(dirname "$0")/.."
 
 found=0
 files=$(git ls-files --cached --others --exclude-standard 2>/dev/null || find . -type f -not -path './.git/*')
-files=$(printf '%s\n' "$files" | grep -v -E '^(\./)?(scripts/check-anonymized\.sh|\.anonymize-denylist(\.example)?|LICENSE)$')
+files=$(printf '%s\n' "$files" | grep -v -E '^(\./)?(scripts/check-anonymized\.sh|\.anonymize-denylist(\.example)?|\.anonymize-allow|LICENSE)$')
+
+# Strings you publish on purpose (e.g. referral links) are removed before the denylist check.
+allowed=()
+if [ -f .anonymize-allow ]; then
+  while IFS= read -r a || [ -n "$a" ]; do
+    a="${a%%#*}"; a="$(echo "$a" | xargs)"
+    [ -n "$a" ] && allowed+=("$a")
+  done < .anonymize-allow
+fi
 
 check() {
   local label="$1" pattern="$2" allow="${3:-}"
@@ -34,6 +43,15 @@ if [ -f .anonymize-denylist ]; then
     term="${term%%#*}"; term="$(echo "$term" | xargs)"
     [ -z "$term" ] && continue
     hits=$(printf '%s\n' "$files" | tr '\n' '\0' | xargs -0 grep -n -I -i -F "$term" 2>/dev/null || true)
+    if [ -n "$hits" ] && [ "${#allowed[@]}" -gt 0 ]; then
+      kept=""
+      while IFS= read -r h; do
+        rest="$h"
+        for a in "${allowed[@]}"; do rest="${rest//"$a"/}"; done
+        if printf '%s' "$rest" | grep -q -i -F "$term"; then kept+="$h"$'\n'; fi
+      done <<< "$hits"
+      hits="${kept%$'\n'}"
+    fi
     if [ -n "$hits" ]; then
       echo "✗ Denylisted term: $term"
       printf '%s\n' "$hits" | sed 's/^/    /'

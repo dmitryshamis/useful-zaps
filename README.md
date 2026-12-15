@@ -1,13 +1,13 @@
 # useful-zaps
 
-Ready-made Zapier **Next Gen Zaps** you can add to your own Zapier account. Each one is a complete, tested workflow. Your AI assistant sets it up with you: it asks a few questions, finds the details in your own apps, and builds it.
+Ready-made [Zapier](https://try.zapier.com/thecreativebrand) **Next Gen Zaps** you can add to your own Zapier account. Each one is a complete, tested workflow. Your AI assistant sets it up with you: it asks a few questions, finds the details in your own apps, and builds it.
 
 | Zap | What it does | Apps |
 | :-- | :-- | :-- |
-| [beehiiv ⇄ HubSpot Newsletter Sync](zaps/beehiiv-hubspot-sync) | Keeps newsletter subscribes and unsubscribes in step between beehiiv and your CRM, without loops | beehiiv, HubSpot |
-| [Calendar Hold Mirror](zaps/calendar-hold-mirror) | Blocks time on your other calendars when one fills up, and moves or removes the holds when meetings change | Google Calendar |
+| [beehiiv ⇄ HubSpot Newsletter Sync](zaps/beehiiv-hubspot-sync) | Keeps newsletter subscribes and unsubscribes in step between beehiiv and your CRM, without loops | [beehiiv](https://www.beehiiv.com/?via=Dmitry-Shamis), [HubSpot](https://go.try-hubspot.com/en61zQ) |
+| [Calendar Hold Mirror](zaps/calendar-hold-mirror) | Blocks time on your other calendars when one fills up, and moves or removes the holds when meetings change | [Google Calendar](https://referworkspace.app.goo.gl/HNrr) |
 | [Email Bounce Cleanup](zaps/email-bounce-cleanup) | Reads bounce notices and records dead addresses on the CRM contact, with no AI step | Gmail, HubSpot |
-| [Fathom Content Ideas](zaps/fathom-content-ideas) | Turns meeting transcripts into LinkedIn post ideas in Slack, guided by your own content system | Fathom, Slack, Google Drive |
+| [Fathom Content Ideas](zaps/fathom-content-ideas) | Turns meeting transcripts into LinkedIn post ideas in Slack, guided by your own content system | [Fathom](https://get.fathom.ai/dmitry), Slack, Google Drive |
 | [Fathom Transcript Filing](zaps/fathom-transcript-filing) | Files every transcript into the right company folder in Google Drive, with no duplicate folders | Fathom, Google Drive |
 
 ## How these work
@@ -69,4 +69,4 @@ It looks for things that shouldn't be shared: Slack and Google IDs, connection I
 
 ## License
 
-[MIT](LICENSE). Made by Dmitry Shamis.
+[MIT](LICENSE). Made by Dmitry Shamis. Some app links in this repo are my referral links.

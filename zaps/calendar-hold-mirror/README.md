@@ -1,6 +1,6 @@
 # Calendar Hold Mirror
 
-For anyone who lives across several Google calendars (a day job and a side business, two companies, work and family): each meeting on one calendar shows up as a private "busy" hold on the others, so nobody books over it.
+For anyone who lives across several [Google calendars](https://referworkspace.app.goo.gl/HNrr) (a day job and a side business, two companies, work and family): each meeting on one calendar shows up as a private "busy" hold on the others, so nobody books over it.
 
 Unlike a copy-on-create Zap, the hold **follows the meeting**:
 
@@ -36,7 +36,7 @@ Each hold is tagged with a hidden property naming the meeting it mirrors. Holds 
 
 ## What you need
 
-- A Zapier plan with Next Gen Zaps
+- A [Zapier](https://try.zapier.com/thecreativebrand) plan with Next Gen Zaps
 - Google Calendar connected in Zapier for each Google account involved (a connection can write to any calendar its account can edit)
 
 ## Setup

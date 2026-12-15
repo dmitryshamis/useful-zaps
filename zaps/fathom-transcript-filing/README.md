@@ -1,8 +1,8 @@
 # Fathom Transcript Filing
 
-Files every meeting transcript into the right company folder in Google Drive, so everything about one business lives in one place.
+Files every meeting transcript into the right company folder in [Google Drive](https://referworkspace.app.goo.gl/HNrr), so everything about one business lives in one place.
 
-When Fathom finishes a transcript, the Zap works out which company the meeting was with from the guests' email addresses and saves the transcript as a Google Doc in:
+When [Fathom](https://get.fathom.ai/dmitry) finishes a transcript, the Zap works out which company the meeting was with from the guests' email addresses and saves the transcript as a Google Doc in:
 
 ```
 <Your clients folder>/<Company>/Transcripts/<Meeting title> - YYYY-MM-DD
@@ -32,7 +32,7 @@ Before it creates a company folder, the Zap looks for an existing one:
 
 ## What you need
 
-- A Zapier plan with Next Gen Zaps
+- A [Zapier](https://try.zapier.com/thecreativebrand) plan with Next Gen Zaps
 - Fathom and Google Drive connected in Zapier
 - A folder in Google Drive for your clients (it can already have company folders in it)
 

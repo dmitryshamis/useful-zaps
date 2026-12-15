@@ -1,6 +1,6 @@
 # Fathom Content Ideas
 
-Turns your meetings into LinkedIn post ideas. When Fathom finishes a transcript, an AI step reads it against your own content system (a Google Doc) and posts the best moments to Slack: one message per meeting, one threaded reply per idea.
+Turns your meetings into LinkedIn post ideas. When [Fathom](https://get.fathom.ai/dmitry) finishes a transcript, an AI step reads it against your own content system (a Google Doc) and posts the best moments to Slack: one message per meeting, one threaded reply per idea.
 
 Each idea includes:
 
@@ -16,8 +16,8 @@ For a long time I struggled to come up with content ideas. Then I realized my be
 
 ## What you need
 
-- A Zapier plan with Next Gen Zaps
-- Fathom, Slack and Google Drive connected in Zapier
+- A [Zapier](https://try.zapier.com/thecreativebrand) plan with Next Gen Zaps
+- Fathom, Slack and [Google Drive](https://referworkspace.app.goo.gl/HNrr) connected in Zapier
 - A content system doc (see step 1)
 
 ## Setup

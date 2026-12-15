@@ -1,6 +1,6 @@
 # Email Bounce Cleanup
 
-When an email you send bounces, this Zap reads the bounce notice, works out which address failed and why, and records it on the HubSpot contact. Dead addresses stop quietly sitting in your CRM.
+When an email you send bounces, this Zap reads the bounce notice, works out which address failed and why, and records it on the [HubSpot](https://go.try-hubspot.com/en61zQ) contact. Dead addresses stop quietly sitting in your CRM.
 
 No AI step: bounce notices follow a handful of formats (Gmail, Outlook, Postfix and the standard `Final-Recipient` header), so plain pattern matching reads them reliably and for free.
 
@@ -30,8 +30,8 @@ Addresses that aren't in HubSpot are left alone. Your own domains are never trea
 
 ## What you need
 
-- A Zapier plan with Next Gen Zaps
-- Gmail (the inbox you send from) and HubSpot connected in Zapier
+- A [Zapier](https://try.zapier.com/thecreativebrand) plan with Next Gen Zaps
+- [Gmail](https://referworkspace.app.goo.gl/HNrr) (the inbox you send from) and HubSpot connected in Zapier
 
 ## Setup
 

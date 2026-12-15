@@ -4,7 +4,7 @@ Keeps your newsletter list and your CRM telling the same story, in both directio
 
 | When this happens | The Zap does this |
 | :-- | :-- |
-| Someone subscribes in beehiiv | Ticks your newsletter checkbox on their HubSpot contact (creating the contact if needed) |
+| Someone subscribes in beehiiv | Ticks your newsletter checkbox on their [HubSpot](https://go.try-hubspot.com/en61zQ) contact (creating the contact if needed) |
 | Someone unsubscribes in beehiiv | Unticks the checkbox on their HubSpot contact. Optionally also opts them out of all HubSpot email |
 | A contact joins your newsletter list in HubSpot | Adds them to beehiiv as a free subscriber |
 
@@ -22,7 +22,7 @@ The one catch was keeping contacts in step across two tools. I built this Zap so
 
 ## What you need
 
-- A Zapier plan with Next Gen Zaps
+- A [Zapier](https://try.zapier.com/thecreativebrand) plan with Next Gen Zaps
 - beehiiv and HubSpot connected in Zapier
 - A **single checkbox** contact property in HubSpot for "subscribed to the newsletter"
 - A HubSpot list of the contacts who should be on the newsletter (for example, everyone with that checkbox ticked, or everyone opted in to a marketing email type)
