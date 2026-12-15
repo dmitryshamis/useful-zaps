@@ -36,7 +36,7 @@ Each hold is tagged with a hidden property naming the meeting it mirrors. Holds 
 
 ## What you need
 
-- A [Zapier](https://try.zapier.com/thecreativebrand) plan with Next Gen Zaps
+- A [Zapier](https://try.zapier.com/pyofyx7wkxz9) plan with Next Gen Zaps
 - Google Calendar connected in Zapier for each Google account involved (a connection can write to any calendar its account can edit)
 
 ## Setup

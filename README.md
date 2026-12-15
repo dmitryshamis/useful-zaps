@@ -1,6 +1,6 @@
 # useful-zaps
 
-Ready-made [Zapier](https://try.zapier.com/thecreativebrand) **Next Gen Zaps** you can add to your own Zapier account. Each one is a complete, tested workflow. Your AI assistant sets it up with you: it asks a few questions, finds the details in your own apps, and builds it.
+Ready-made [Zapier](https://try.zapier.com/pyofyx7wkxz9) **Next Gen Zaps** you can add to your own Zapier account. Each one is a complete, tested workflow. Your AI assistant sets it up with you: it asks a few questions, finds the details in your own apps, and builds it.
 
 | Zap | What it does | Apps |
 | :-- | :-- | :-- |

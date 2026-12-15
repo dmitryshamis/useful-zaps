@@ -32,7 +32,7 @@ Before it creates a company folder, the Zap looks for an existing one:
 
 ## What you need
 
-- A [Zapier](https://try.zapier.com/thecreativebrand) plan with Next Gen Zaps
+- A [Zapier](https://try.zapier.com/pyofyx7wkxz9) plan with Next Gen Zaps
 - Fathom and Google Drive connected in Zapier
 - A folder in Google Drive for your clients (it can already have company folders in it)
 

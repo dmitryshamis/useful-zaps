@@ -16,7 +16,7 @@ For a long time I struggled to come up with content ideas. Then I realized my be
 
 ## What you need
 
-- A [Zapier](https://try.zapier.com/thecreativebrand) plan with Next Gen Zaps
+- A [Zapier](https://try.zapier.com/pyofyx7wkxz9) plan with Next Gen Zaps
 - Fathom, Slack and [Google Drive](https://referworkspace.app.goo.gl/HNrr) connected in Zapier
 - A content system doc (see step 1)
 

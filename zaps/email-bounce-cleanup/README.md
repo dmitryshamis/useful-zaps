@@ -30,7 +30,7 @@ Addresses that aren't in HubSpot are left alone. Your own domains are never trea
 
 ## What you need
 
-- A [Zapier](https://try.zapier.com/thecreativebrand) plan with Next Gen Zaps
+- A [Zapier](https://try.zapier.com/pyofyx7wkxz9) plan with Next Gen Zaps
 - [Gmail](https://referworkspace.app.goo.gl/HNrr) (the inbox you send from) and HubSpot connected in Zapier
 
 ## Setup

@@ -22,7 +22,7 @@ The one catch was keeping contacts in step across two tools. I built this Zap so
 
 ## What you need
 
-- A [Zapier](https://try.zapier.com/thecreativebrand) plan with Next Gen Zaps
+- A [Zapier](https://try.zapier.com/pyofyx7wkxz9) plan with Next Gen Zaps
 - beehiiv and HubSpot connected in Zapier
 - A **single checkbox** contact property in HubSpot for "subscribed to the newsletter"
 - A HubSpot list of the contacts who should be on the newsletter (for example, everyone with that checkbox ticked, or everyone opted in to a marketing email type)
