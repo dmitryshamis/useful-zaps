@@ -4,6 +4,10 @@ When an email you send bounces, this Zap reads the bounce notice, works out whic
 
 No AI step: bounce notices follow a handful of formats (Gmail, Outlook, Postfix and the standard `Final-Recipient` header), so plain pattern matching reads them reliably and for free.
 
+## Why I built it
+
+I send a lot of email from my own inbox: outreach, follow-ups, intros. When one bounced, the notice got buried and the bad address stayed in HubSpot, so I'd email it again. Repeated bounces hurt the deliverability of everything else I send. Now every bounce gets caught, checked for whether the address is really dead, and noted on the contact in HubSpot, so dead addresses stop getting mail.
+
 ## Not every bounce means a dead address
 
 | Kind | Example | Recorded by default |

@@ -10,6 +10,10 @@ When Fathom finishes a transcript, the Zap works out which company the meeting w
 
 Each doc starts with the date, attendees and recording link, followed by the full transcript.
 
+## Why I built it
+
+Every client call has context I need later: what they asked for, what we agreed, how they talk about their business. It was all stuck inside Fathom, one recording at a time. This Zap files every transcript as a Google Doc in that client's folder on my shared drive, and creates the folder if the client is new. So everything about a client lives in one place, for me, my team and the AI tools I point at that folder.
+
 ## No duplicate folders
 
 Before it creates a company folder, the Zap looks for an existing one:

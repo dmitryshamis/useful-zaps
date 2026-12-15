@@ -8,6 +8,12 @@ Keeps your newsletter list and your CRM telling the same story, in both directio
 | Someone unsubscribes in beehiiv | Unticks the checkbox on their HubSpot contact. Optionally also opts them out of all HubSpot email |
 | A contact joins your newsletter list in HubSpot | Adds them to beehiiv as a free subscriber |
 
+## Why I built it
+
+I used to run my newsletter in HubSpot, but it didn't have the features I needed to grow it. So I went looking for a newsletter platform that did, and that also fit easily into the rest of my tech stack. [beehiiv](https://www.beehiiv.com/?via=Dmitry-Shamis) did the trick (that's my referral link).
+
+The one catch was keeping contacts in step across two tools. I built this Zap so both lists stay in sync all the time.
+
 ## No loops, no strangers
 
 - People this Zap adds to beehiiv are stamped with a UTM source (`hubspot` by default). When beehiiv then reports them as a new subscriber, the Zap recognises them and stops, so nothing bounces back and forth.

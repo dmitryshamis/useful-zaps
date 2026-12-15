@@ -14,6 +14,10 @@ Unlike a copy-on-create Zap, the hold **follows the meeting**:
 
 Holds carry only a title you choose ("HOLD: Work", "In a meeting") and the time. No guest list, description or link is copied.
 
+## Why I built it
+
+I have three calendars: my personal one and one for each of my two businesses. Keeping all three clear was really tough. I built this Zap so they stay in sync and the right holds and blocks show up in the right places, especially when a meeting affects my wife and kids.
+
 ## Rules, not one-way copies
 
 [`src/config.ts`](src/config.ts) lists your calendars and the rules between them, for example:

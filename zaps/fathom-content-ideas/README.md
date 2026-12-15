@@ -10,6 +10,10 @@ Each idea includes:
 - context on who said it and when
 - a gut reaction: why it's worth posting
 
+## Why I built it
+
+For a long time I struggled to come up with content ideas. Then I realized my best social posts came from real conversations with clients, colleagues and prospects. So now, after every call, this Zap reads the transcript against my content system and posts the ideas worth pursuing to Slack, with the quote that sparked each one. It's how I turn a check-in call with a client into six post ideas before I've even closed the Zoom window.
+
 ## What you need
 
 - A Zapier plan with Next Gen Zaps
