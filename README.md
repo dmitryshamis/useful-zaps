@@ -4,6 +4,9 @@ Ready-made Zapier **Next Gen Zaps** you can add to your own Zapier account. Each
 
 | Zap | What it does | Apps |
 | :-- | :-- | :-- |
+| [beehiiv ⇄ HubSpot Newsletter Sync](zaps/beehiiv-hubspot-sync) | Keeps newsletter subscribes and unsubscribes in step between beehiiv and your CRM, without loops | beehiiv, HubSpot |
+| [Calendar Hold Mirror](zaps/calendar-hold-mirror) | Blocks time on your other calendars when one fills up, and moves or removes the holds when meetings change | Google Calendar |
+| [Email Bounce Cleanup](zaps/email-bounce-cleanup) | Reads bounce notices and records dead addresses on the CRM contact, with no AI step | Gmail, HubSpot |
 | [Fathom Content Ideas](zaps/fathom-content-ideas) | Turns meeting transcripts into LinkedIn post ideas in Slack, guided by your own content system | Fathom, Slack, Google Drive |
 | [Fathom Transcript Filing](zaps/fathom-transcript-filing) | Files every transcript into the right company folder in Google Drive, with no duplicate folders | Fathom, Google Drive |
 

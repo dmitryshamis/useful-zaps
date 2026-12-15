@@ -1,0 +1,45 @@
+{
+  "name": "beehiiv ⇄ HubSpot Newsletter Sync",
+  "version": "1.0.0",
+  "summary": "Keeps a HubSpot newsletter checkbox in step with beehiiv, and adds people who opt in on the HubSpot side to beehiiv.",
+  "start_mode": "trigger",
+  "deploy_once_per_trigger": true,
+  "triggers": [
+    {
+      "selected_api": "BeehiivCLIAPI",
+      "action": "SubscriptionCreated",
+      "params": { "publicationId": "your beehiiv publication ID" },
+      "does": "Ticks the newsletter checkbox on the HubSpot contact (creates the contact if needed)"
+    },
+    {
+      "selected_api": "BeehiivCLIAPI",
+      "action": "SubscriptionDeleted",
+      "params": { "publicationId": "your beehiiv publication ID" },
+      "does": "Unticks the checkbox on an existing HubSpot contact (and optionally opts them out of all HubSpot email)"
+    },
+    {
+      "selected_api": "HubSpotCLIAPI",
+      "action": "new_contact_in_list_resthook_v3",
+      "params": { "list_id": "ID of your HubSpot newsletter list" },
+      "does": "Adds the contact to beehiiv as a free subscriber"
+    }
+  ],
+  "connections": {
+    "beehiiv": { "app": "BeehiivCLIAPI", "used_for": "Adding subscribers" },
+    "hubspot": { "app": "HubSpotCLIAPI", "used_for": "Finding and updating contacts" }
+  },
+  "built_in_apps": [],
+  "config_file": "src/config.ts",
+  "config": {
+    "beehiivPublicationId": "Your beehiiv publication ID (pub_…)",
+    "hubspotNewsletterProperty": "Internal name of your HubSpot single-checkbox newsletter property",
+    "unsubscribeFromAllHubSpotEmail": "Also opt beehiiv unsubscribers out of ALL HubSpot email (permanent in HubSpot)",
+    "sendWelcomeEmail": "Send beehiiv's welcome email to people added from HubSpot",
+    "hubspotUtmSource": "UTM source stamped on subscribers added from HubSpot; stops them looping back"
+  },
+  "source_files": ["src/workflow.ts", "src/config.ts", "src/lib/sync.ts"],
+  "entrypoint": "src/workflow.ts",
+  "zapier_durable_version": "0.16.0",
+  "dependencies": { "zod": "4.6.7", "@zapier/zapier-sdk": "0.135.1" },
+  "tasks_per_run": "1 to 3"
+}
