@@ -1,15 +1,15 @@
 {
   "name": "Fathom Content Ideas",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "Turns Fathom meeting transcripts into LinkedIn post ideas in Slack, guided by your own content system doc.",
   "start_mode": "trigger",
   "trigger": {
     "selected_api": "FathomCLIAPI",
     "action": "transcript",
     "params": {
-      "trigger_on": "team_meetings"
+      "trigger_on": "REPLACE_FATHOM_TRIGGER_ON"
     },
-    "notes": "Use \"my_meetings\" instead of \"team_meetings\" to only include meetings you recorded yourself."
+    "notes": "Ask the user: \"my_meetings\" (only meetings they recorded) or \"team_meetings\" (everyone on their Fathom team). Bind the trigger to the Fathom account that records their meetings."
   },
   "connections": {
     "slack": {

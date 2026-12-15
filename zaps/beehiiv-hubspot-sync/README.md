@@ -23,9 +23,11 @@ Keeps your newsletter list and your CRM telling the same story, in both directio
 
 ## Setup
 
-1. **Fill in [`src/config.ts`](src/config.ts):** your beehiiv publication ID and the internal name of your HubSpot checkbox property. Decide whether beehiiv unsubscribes should also opt people out of **all** HubSpot email: HubSpot treats that as permanent, so it's off by default.
-2. **Create the Zap three times**, once per trigger in [`zap.json`](zap.json). The code is identical; only the trigger changes. (A Next Gen Zap has one trigger, and the code works out which kind of event it got.)
-3. **Test each one** with a sample event, then publish and turn them on. Turn off any older Zaps that did the same job, or each change will be made twice.
+Paste this into Claude, ChatGPT or any AI assistant connected to [Zapier MCP](https://zapier.com/mcp):
+
+> Set up this Zap for me: https://github.com/dmitryshamis/useful-zaps/tree/main/zaps/beehiiv-hubspot-sync
+
+It follows [`SKILL.md`](SKILL.md): it asks about your newsletter, the HubSpot checkbox and list, and how unsubscribes should behave, looks up the IDs itself, then builds and tests the Zap in your Zapier account. It turns the Zap on only when you say so. You never edit a file.
 
 The decision logic has tests: `node --experimental-strip-types tests/sync.test.ts`.
 

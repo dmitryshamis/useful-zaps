@@ -1,6 +1,6 @@
 {
   "name": "Calendar Hold Mirror",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "Blocks time across your Google calendars: each meeting gets a matching busy hold on your other calendars, moved or removed when the meeting changes.",
   "start_mode": "trigger",
   "deploy_once_per_trigger": true,
@@ -8,20 +8,34 @@
     {
       "selected_api": "GoogleCalendarCLIAPI",
       "action": "event_updated",
-      "params": { "calendarid": "a calendar that appears as `from` in RULES", "expand_recurring": true },
+      "params": {
+        "calendarid": "REPLACE_SOURCE_CALENDAR_ID",
+        "expand_recurring": true
+      },
       "does": "Creates or moves holds for new and changed events. Deploy once per source calendar."
     },
     {
       "selected_api": "GoogleCalendarCLIAPI",
       "action": "event_cancelled",
-      "params": { "calendarid": "a calendar that appears as `from` in RULES" },
+      "params": {
+        "calendarid": "REPLACE_SOURCE_CALENDAR_ID"
+      },
       "does": "Removes the holds for cancelled or deleted events. Deploy once per source calendar."
     }
   ],
   "connections": {
-    "calendar_work": { "app": "GoogleCalendarCLIAPI", "used_for": "Reading and writing holds on the work calendar" },
-    "calendar_side": { "app": "GoogleCalendarCLIAPI", "used_for": "Reading and writing holds on the second calendar" },
-    "calendar_personal": { "app": "GoogleCalendarCLIAPI", "used_for": "Writing holds on the family calendar" }
+    "calendar_work": {
+      "app": "GoogleCalendarCLIAPI",
+      "used_for": "Reading and writing holds on the work calendar"
+    },
+    "calendar_side": {
+      "app": "GoogleCalendarCLIAPI",
+      "used_for": "Reading and writing holds on the second calendar"
+    },
+    "calendar_personal": {
+      "app": "GoogleCalendarCLIAPI",
+      "used_for": "Writing holds on the family calendar"
+    }
   },
   "built_in_apps": [],
   "config_file": "src/config.ts",
@@ -30,9 +44,16 @@
     "RULES": "Which calendar's events block time on which other calendar, the hold's title, and optional hour or title filters",
     "SETTINGS": "Time zone, and whether all-day, free and declined events are skipped"
   },
-  "source_files": ["src/workflow.ts", "src/config.ts", "src/lib/mirror.ts"],
+  "source_files": [
+    "src/workflow.ts",
+    "src/config.ts",
+    "src/lib/mirror.ts"
+  ],
   "entrypoint": "src/workflow.ts",
   "zapier_durable_version": "0.16.0",
-  "dependencies": { "zod": "4.6.7", "@zapier/zapier-sdk": "0.135.1" },
+  "dependencies": {
+    "zod": "4.6.7",
+    "@zapier/zapier-sdk": "0.135.1"
+  },
   "tasks_per_run": "0 to 2 per target calendar"
 }

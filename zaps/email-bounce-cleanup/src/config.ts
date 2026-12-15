@@ -1,10 +1,13 @@
 // ─────────────────────────────────────────────────────────────
-//  Your settings. This is the only file you need to edit.
+//  Your settings. Your AI assistant fills these in with you: see SKILL.md.
+//  Each REPLACE_… value is set per person; its comment says how to find it.
+//  The other values are defaults you can keep.
 // ─────────────────────────────────────────────────────────────
 
 export const CONFIG = {
-  /** Your own email domains. Addresses on them are never treated as the one that bounced. */
-  ownDomains: ["example.com"],
+  /** Take these from the Gmail address the trigger watches and confirm with the user, adding any
+   *  other domains they send from: addresses on them are never treated as the one that bounced. */
+  ownDomains: ["REPLACE_OWN_DOMAIN"],
 
   /** Which kinds of bounce to record in HubSpot.
    *  hard    — the address doesn't exist (recommended)
@@ -16,9 +19,9 @@ export const CONFIG = {
   /** Add a note to the contact's timeline saying which email bounced and why. */
   addNote: true,
 
-  /** Optional: internal name of a single-checkbox contact property to tick on a recorded bounce,
-   *  so you can build a list or filter of bad addresses. null to skip. (HubSpot's own bounce
-   *  fields are read-only, so this has to be a property you create.) */
+  /** Optional. Ask the user whether they want a "bad email" checkbox to filter on; if yes, find or
+   *  (with their OK) create a single-checkbox contact property with their HubSpot connection and use
+   *  its internal name. null to skip. HubSpot's own bounce fields are read-only. */
   hubspotBouncedProperty: null as string | null,
 };
 

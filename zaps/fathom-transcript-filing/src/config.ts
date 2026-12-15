@@ -1,18 +1,21 @@
 // ─────────────────────────────────────────────────────────────
-//  Your settings. This is the only file you need to edit.
+//  Your settings. Your AI assistant fills these in with you: see SKILL.md.
+//  Each REPLACE_… value is set per person; its comment says how to find it.
+//  The other values are defaults you can keep.
 // ─────────────────────────────────────────────────────────────
 
 export const CONFIG = {
-  /** The folder that holds one subfolder per company. Open it in Google Drive; the ID is the last part of the URL:
-   *  drive.google.com/drive/folders/<THIS PART> */
-  clientsFolderId: "YOUR_CLIENTS_FOLDER_ID",
+  /** Ask the user which Google Drive folder holds one subfolder per company, then find it by name with
+   *  their Google Drive connection and confirm. That folder's ID. */
+  clientsFolderId: "REPLACE_CLIENTS_FOLDER_ID",
 
-  /** If that folder lives in a shared drive, put the shared drive's ID here (open the shared drive itself and copy the
-   *  last part of the URL). Leave it as "" if the folder is in My Drive. */
+  /** Look up from REPLACE_CLIENTS_FOLDER_ID: its driveId if the folder is in a shared drive, or "" if
+   *  it's in My Drive. */
   sharedDriveId: "",
 
-  /** Your own email domains. Meetings with only these people count as internal. */
-  internalDomains: ["yourcompany.com"],
+  /** Take these from the user's Fathom account email and confirm, adding any other domains their
+   *  team uses: meetings with only these people count as internal. */
+  internalDomains: ["REPLACE_OWN_DOMAIN"],
 
   /** Where internal-only meetings go, inside the clients folder. Set to null to skip internal meetings instead. */
   internalFolderName: "Internal" as string | null,
@@ -20,8 +23,9 @@ export const CONFIG = {
   /** Name of the subfolder created inside each company folder. */
   transcriptsFolderName: "Transcripts",
 
-  /** Time zone for the date in each doc's name (IANA name, e.g. "America/New_York"). */
-  timeZone: "America/New_York",
+  /** Ask the user, or read it from their calendar settings: the IANA time zone for the date in each
+   *  doc's name. */
+  timeZone: "REPLACE_TIME_ZONE",
 };
 
 /** Connection alias. Map it to your own Google Drive connection when you set up the Zap. */

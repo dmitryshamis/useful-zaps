@@ -1,6 +1,6 @@
 # useful-zaps
 
-Ready-made Zapier **Next Gen Zaps** you can add to your own Zapier account. Each one is a complete, tested workflow. You bring your apps and your settings, and everything else is done.
+Ready-made Zapier **Next Gen Zaps** you can add to your own Zapier account. Each one is a complete, tested workflow. Your AI assistant sets it up with you: it asks a few questions, finds the details in your own apps, and builds it.
 
 | Zap | What it does | Apps |
 | :-- | :-- | :-- |
@@ -19,6 +19,7 @@ Every Zap in this repo has the same layout:
 ```
 zaps/<zap-name>/
   README.md       what it does, what you need, setup
+  SKILL.md        how an AI assistant sets it up with you: what to ask, build and test
   zap.json        trigger, app connections and settings at a glance
   src/config.ts   your settings: the only file you edit
   src/workflow.ts the workflow itself
@@ -27,20 +28,24 @@ zaps/<zap-name>/
   CHANGELOG.md
 ```
 
-No account details are included. Each Zap's `src/config.ts` has placeholders like `YOUR_SLACK_CHANNEL_ID` for you to fill in.
+No account details are included. Each Zap's `src/config.ts` has placeholders like `REPLACE_SLACK_CHANNEL_ID`, each with a note on how to find the value. Your AI assistant fills them in with you, so you don't edit them yourself.
 
 ## Install with an AI assistant
 
-The easiest way. Connect Zapier to Claude, ChatGPT or another AI assistant through [Zapier MCP](https://zapier.com/mcp), then paste:
+The easy way, and the one these Zaps are written for.
 
-> Build the Next Gen Zap in this folder in my Zapier account: `https://github.com/dmitryshamis/useful-zaps/tree/main/zaps/<zap-name>`
-> Read its README and zap.json, ask me for every value in src/config.ts, use my existing connections for the apps it lists, test it, and only publish it once the test passes.
+1. Connect Zapier to Claude, ChatGPT, Cursor or another AI assistant through [Zapier MCP](https://zapier.com/mcp).
+2. Paste this, with the Zap's folder name filled in:
 
-It will ask for your settings, set up the trigger and connections, run a test, and turn it on.
+   > Set up this Zap for me: `https://github.com/dmitryshamis/useful-zaps/tree/main/zaps/<zap-name>`
+
+3. Answer its questions. Each Zap's `SKILL.md` tells the assistant what to ask, in plain words. It looks up channel, folder and property IDs in your own apps rather than asking you to paste them, offers to create anything that's missing, and checks every answer with you. Then it builds the Zap, runs a test, and turns it on when you say so.
+
+If you use Claude Code, you can also install a Zap's `SKILL.md` as a skill and just ask for the Zap by name.
 
 ## Install by hand
 
-1. Fill in `src/config.ts` for the Zap you want.
+1. Fill in `src/config.ts` for the Zap you want. Each `REPLACE_…` value has a comment saying where to find it, and the Zap's `SKILL.md` has the full list.
 2. In Zapier, go to **Automations → Next Gen Zaps → + Create** and open the new Zap's code.
 3. Add every file from the Zap's `src/` folder, keeping the same names and folders (`workflow.ts`, `config.ts`, `lib/…`).
 4. Set the trigger from `zap.json` and connect each app listed under `connections`, using the alias names shown there.

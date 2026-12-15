@@ -34,13 +34,11 @@ Before it creates a company folder, the Zap looks for an existing one:
 
 ## Setup
 
-1. **Fill in [`src/config.ts`](src/config.ts):** your clients folder ID, the shared drive ID if the folder is in a shared drive, your own email domains and your time zone.
-2. **Create the Zap.** Either:
-   - ask an AI assistant connected to Zapier to build it from this folder (see the [main README](../../README.md#install-with-an-ai-assistant)), or
-   - follow the manual steps in the main README, using the trigger and connections in [`zap.json`](zap.json).
-3. **Test it** with a sample meeting, delete the test doc, then publish and turn it on.
+Paste this into Claude, ChatGPT or any AI assistant connected to [Zapier MCP](https://zapier.com/mcp):
 
-The folder-matching rules have tests: `node --experimental-strip-types tests/match.test.ts`.
+> Set up this Zap for me: https://github.com/dmitryshamis/useful-zaps/tree/main/zaps/fathom-transcript-filing
+
+It follows [`SKILL.md`](SKILL.md): it asks about your Fathom account, your clients folder and your own email domains, looks up the IDs itself, then builds and tests the Zap in your Zapier account. It turns the Zap on only when you say so. You never edit a file.
 
 ## Cost
 

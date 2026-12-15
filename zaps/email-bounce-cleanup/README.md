@@ -31,9 +31,11 @@ Addresses that aren't in HubSpot are left alone. Your own domains are never trea
 
 ## Setup
 
-1. **Fill in [`src/config.ts`](src/config.ts):** your own domains, which bounce kinds to record, and (optionally) your checkbox property.
-2. **Create the Zap** with Gmail's "New Email Matching Search" trigger and the search in [`zap.json`](zap.json), and map the `hubspot` connection.
-3. **Test it** with a real bounce (email a made-up address at a real domain), check the contact, then publish and turn it on.
+Paste this into Claude, ChatGPT or any AI assistant connected to [Zapier MCP](https://zapier.com/mcp):
+
+> Set up this Zap for me: https://github.com/dmitryshamis/useful-zaps/tree/main/zaps/email-bounce-cleanup
+
+It follows [`SKILL.md`](SKILL.md): it asks about which inbox to watch and which bounces to record, looks up the IDs itself, then builds and tests the Zap in your Zapier account. It turns the Zap on only when you say so. You never edit a file.
 
 The parser has tests: `node --experimental-strip-types tests/bounce.test.ts`.
 

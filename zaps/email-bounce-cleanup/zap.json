@@ -1,6 +1,6 @@
 {
   "name": "Email Bounce Cleanup",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "summary": "When an email you send bounces, finds the address in HubSpot and records it, so dead addresses stop getting mail.",
   "start_mode": "trigger",
   "trigger": {
@@ -9,10 +9,13 @@
     "params": {
       "query": "from:(mailer-daemon OR postmaster) subject:(delivery OR undeliverable OR failure OR returned)"
     },
-    "notes": "Use Gmail's \"New Email Matching Search\" trigger on the inbox you send from."
+    "notes": "Bind the trigger to the Gmail account the user sends from."
   },
   "connections": {
-    "hubspot": { "app": "HubSpotCLIAPI", "used_for": "Finding contacts, adding notes and ticking the bounce checkbox" }
+    "hubspot": {
+      "app": "HubSpotCLIAPI",
+      "used_for": "Finding contacts, adding notes and ticking the bounce checkbox"
+    }
   },
   "built_in_apps": [],
   "config_file": "src/config.ts",
@@ -22,9 +25,16 @@
     "addNote": "Add a timeline note to the contact",
     "hubspotBouncedProperty": "Optional single-checkbox contact property to tick, or null"
   },
-  "source_files": ["src/workflow.ts", "src/config.ts", "src/lib/bounce.ts"],
+  "source_files": [
+    "src/workflow.ts",
+    "src/config.ts",
+    "src/lib/bounce.ts"
+  ],
   "entrypoint": "src/workflow.ts",
   "zapier_durable_version": "0.16.0",
-  "dependencies": { "zod": "4.6.7", "@zapier/zapier-sdk": "0.135.1" },
+  "dependencies": {
+    "zod": "4.6.7",
+    "@zapier/zapier-sdk": "0.135.1"
+  },
   "tasks_per_run": "0 to 3"
 }

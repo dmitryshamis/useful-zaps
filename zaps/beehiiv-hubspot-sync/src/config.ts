@@ -1,16 +1,18 @@
 // ─────────────────────────────────────────────────────────────
-//  Your settings. This is the only file you need to edit.
+//  Your settings. Your AI assistant fills these in with you: see SKILL.md.
+//  Each REPLACE_… value is set per person; its comment says how to find it.
+//  The other values are defaults you can keep.
 // ─────────────────────────────────────────────────────────────
 
 export const CONFIG = {
-  /** Your beehiiv publication ID. In beehiiv: Settings → Publication → API, or the "pub_…" part of
-   *  your dashboard URL. */
-  beehiivPublicationId: "YOUR_BEEHIIV_PUBLICATION_ID",
+  /** Look up with the user's beehiiv connection (list publications) and confirm by name: the
+   *  newsletter to sync, an ID starting "pub_". Also the trigger's publicationId. */
+  beehiivPublicationId: "REPLACE_BEEHIIV_PUBLICATION_ID",
 
-  /** Internal name of the HubSpot contact property that says "subscribed to the newsletter". Use a
-   *  single checkbox property (values "true"/"false"). In HubSpot: Settings → Properties → open the
-   *  property → the internal name is shown under its label. */
-  hubspotNewsletterProperty: "YOUR_NEWSLETTER_CHECKBOX_PROPERTY",
+  /** Ask the user which HubSpot contact property means "gets the newsletter", then look up its
+   *  internal name with their HubSpot connection. It must be a single checkbox ("true"/"false");
+   *  if they have none, offer to create one. */
+  hubspotNewsletterProperty: "REPLACE_HUBSPOT_NEWSLETTER_PROPERTY",
 
   /** When someone unsubscribes in beehiiv, also opt them out of ALL HubSpot marketing email.
    *  HubSpot treats this as permanent: they can't be emailed from HubSpot again unless they opt

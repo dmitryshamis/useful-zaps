@@ -37,11 +37,11 @@ Each hold is tagged with a hidden property naming the meeting it mirrors. Holds 
 
 ## Setup
 
-1. **Fill in [`src/config.ts`](src/config.ts):** your calendars, rules and time zone.
-2. **Create the Zap twice for each calendar that appears as `from`**: once with the "New or Updated Event" trigger and once with "Event Cancelled" (see [`zap.json`](zap.json)). The code is the same each time. Map every connection alias in `CALENDARS` in each one.
-3. **Turn off any older calendar-copy Zaps first**, then test with a throwaway event (create it, move it, delete it, and watch the hold follow), and turn the new ones on.
+Paste this into Claude, ChatGPT or any AI assistant connected to [Zapier MCP](https://zapier.com/mcp):
 
-The rules have tests: `node --experimental-strip-types tests/mirror.test.ts`.
+> Set up this Zap for me: https://github.com/dmitryshamis/useful-zaps/tree/main/zaps/calendar-hold-mirror
+
+It follows [`SKILL.md`](SKILL.md): it asks about which calendars should block time on which, and what the holds are called, looks up the IDs itself, then builds and tests the Zap in your Zapier account. It turns the Zap on only when you say so. You never edit a file.
 
 ## Cost
 

@@ -18,13 +18,11 @@ Each idea includes:
 
 ## Setup
 
-1. **Write your content system.** Copy [`templates/content-system-template.md`](templates/content-system-template.md) into a new Google Doc and fill it in: your pillars, what to listen for, and what never to capture. This is where the quality comes from, so be specific.
-2. **Make a Slack channel** for the ideas (e.g. `#content-ideas`) and invite the Zapier app to it.
-3. **Fill in [`src/config.ts`](src/config.ts):** the channel ID, the doc ID, your name and your time zone.
-4. **Create the Zap.** Either:
-   - ask an AI assistant connected to Zapier to build it from this folder (see the [main README](../../README.md#install-with-an-ai-assistant)), or
-   - follow the manual steps in the main README, using the trigger and connections in [`zap.json`](zap.json).
-5. **Test it** with a short transcript, then publish and turn it on.
+Paste this into Claude, ChatGPT or any AI assistant connected to [Zapier MCP](https://zapier.com/mcp):
+
+> Set up this Zap for me: https://github.com/dmitryshamis/useful-zaps/tree/main/zaps/fathom-content-ideas
+
+It follows [`SKILL.md`](SKILL.md): it asks about your Fathom account, your Slack channel and your content system (it helps you write one if you don't have it), looks up the IDs itself, then builds and tests the Zap in your Zapier account. It turns the Zap on only when you say so. You never edit a file.
 
 ## How it behaves
 
