@@ -1,6 +1,6 @@
 {
   "name": "Calendar Hold Mirror",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "summary": "Blocks time across your Google calendars: each meeting gets a matching busy hold on your other calendars, moved or removed when the meeting changes.",
   "start_mode": "trigger",
   "deploy_once_per_trigger": true,

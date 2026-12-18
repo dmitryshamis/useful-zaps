@@ -9,6 +9,7 @@ import {
   isBrandNew,
   mirrorKey,
   planHolds,
+  timedValue,
   type CalendarRef,
 } from "./lib/mirror.ts";
 
@@ -133,8 +134,8 @@ export default defineDurable({
     const key = mirrorKey(CALENDARS[sourceKey].id, event.id);
     const brandNew = isBrandNew(event as any);
     // Holds made before this Zap carry no tag; they're found by title at the event's time.
-    const eventStart = event.start?.dateTime ?? null;
-    const eventEnd = event.end?.dateTime ?? null;
+    const eventStart = timedValue(event.start);
+    const eventEnd = timedValue(event.end);
 
     const results = await Promise.all(
       plans.map(async (plan) => {

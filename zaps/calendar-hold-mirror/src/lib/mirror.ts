@@ -67,6 +67,16 @@ export function mirrorKey(sourceCalendarId: string, eventId: string): string {
   return `${sourceCalendarId}|${eventId}`;
 }
 
+/**
+ * The start or end time of a timed event, or null for an all-day one. The Zapier trigger fills
+ * dateTime with the bare date ("2026-12-18") for all-day events, so a value with no time part
+ * counts as no time.
+ */
+export function timedValue(d: { dateTime?: string | null } | null | undefined): string | null {
+  const v = d?.dateTime ?? null;
+  return v && v.includes("T") ? v : null;
+}
+
 /** True for holds: ones this Zap tagged, or older ones recognised by their exact title. */
 export function isHold(event: CalendarEvent, rules: Rule[]): boolean {
   if (event.extendedProperties?.private?.[MIRROR_KEY]) return true;
@@ -114,8 +124,8 @@ export function planHolds(
   const endIso = event.end?.dateTime ?? event.end?.date ?? null;
   if (!placeholder && endIso && Date.parse(endIso) < nowMs) return null;
 
-  const start = event.start?.dateTime ?? null;
-  const end = event.end?.dateTime ?? null;
+  const start = timedValue(event.start);
+  const end = timedValue(event.end);
 
   const commonReason = (() => {
     if (event.status === "cancelled") return "cancelled";

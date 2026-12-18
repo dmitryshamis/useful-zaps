@@ -5,6 +5,7 @@ import {
   isBrandNew,
   isHold,
   planHolds,
+  timedValue,
   type Rule,
   type Settings,
 } from "../src/lib/mirror.ts";
@@ -67,6 +68,13 @@ eq(reason({ status: "cancelled" }), "cancelled", "cancelled events remove their 
 eq(reason({ transparency: "transparent" }), "marked-free", "events marked free have no hold");
 eq(reason({ attendees: [{ self: true, responseStatus: "declined" }] }), "declined", "declined events have no hold");
 eq(reason({ start: { date: "2026-12-16" }, end: { date: "2026-12-17" } }), "all-day", "all-day events have no hold");
+eq(
+  reason({ start: { date: "2026-12-16", dateTime: "2026-12-16" }, end: { date: "2026-12-17", dateTime: "2026-12-17" } }),
+  "all-day",
+  "all-day events from the Zapier trigger (bare date in dateTime) have no hold",
+);
+eq(timedValue({ dateTime: "2026-12-16" }), null, "a bare date is not a time");
+eq(timedValue({ dateTime: "2026-12-16T12:45:00-06:00" }), "2026-12-16T12:45:00-06:00", "a full dateTime is kept");
 
 // --- costs nothing ---
 eq(planHolds(meeting({ start: { dateTime: "2026-12-01T10:00:00-06:00" }, end: { dateTime: "2026-12-01T11:00:00-06:00" } }), "work", rules, settings, now), null, "past events are skipped");
